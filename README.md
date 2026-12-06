@@ -1,4 +1,4 @@
-## Hey, I'm Om Bharambe 👋
+## Hey, I'm Om R. Bharambe 👋
 
 <img align="right"
      alt="Brent Rambo thumbs up"
@@ -28,4 +28,10 @@
   <a href="https://wa.me/918421936775">
     <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/>
   </a>
+</p>
+
+### Tech Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,java,go,cpp,c,dart,ts,kotlin,nodejs,express,fastapi,spring,nextjs,react,flutter,tailwind,bootstrap,materialui,mongodb,postgres,mysql,redis,firebase,github,docker,kubernetes,googlecloud,jenkins,nginx,git,pytorch,r,arduino,raspberrypi,bash,gradle,vscode,arch,ubuntu" />
 </p>
