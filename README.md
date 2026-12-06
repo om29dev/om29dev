@@ -33,4 +33,4 @@
   <img src="https://skillicons.dev/icons?i=python,java,go,cpp,c,dart,ts,kotlin,nodejs,express,fastapi,spring,nextjs,react,flutter,tailwind,bootstrap,materialui,mongodb,postgres,mysql,redis,firebase,github,docker,kubernetes,googlecloud,jenkins,nginx,git,pytorch,r,arduino,raspberrypi,bash,gradle,vscode,arch,ubuntu" />
 </p>
 
-#### Explore my work and projects on my [Portfolio](https://om29dev.github.io).
+### Explore my work and projects on my [Portfolio](https://om29dev.github.io).
