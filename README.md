@@ -1,9 +1,9 @@
+## Hey, I'm Om Bharambe 👋
+
 <img align="right"
      alt="Brent Rambo thumbs up"
      height="270"
      src="https://media.giphy.com/media/m2Q7FEc0bEr4I/giphy.gif">
-
-## Hey, I'm Om Bharambe 👋
 
 - B.Tech Information Technology student at PCCOE, Pune.
 - Interested in software development and engineering.
