@@ -9,10 +9,12 @@
 
 
 - B.Tech Information Technology student at PCCOE, Pune.
-- Interested in backend, full-stack, and mobile development.
-- Exploring AI/ML, cloud computing, and distributed systems.
-- Building projects and improving engineering skills.
-- Open to open-source contributions and collaborations.
+- Interested in software development and engineering.
+- Exploring backend, full-stack, and mobile development.
+- Learning about AI/ML, cloud computing, and distributed systems.
+- Building practical projects and exploring system design.
+- Actively contributing to open-source projects.
+- Open to collaborations and learning opportunities.
 
 ### 🌐 Connect with me
 
