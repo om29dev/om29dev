@@ -2,7 +2,7 @@
 
 <img align="right"
      alt="Brent Rambo thumbs up"
-     height="350"
+     width="500"
      src="https://media.giphy.com/media/m2Q7FEc0bEr4I/giphy.gif">
 
 - B.Tech Information Technology student at PCCOE, Pune.
