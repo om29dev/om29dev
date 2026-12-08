@@ -13,12 +13,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/om29dev/om29dev.github.io.git"
+    "url": "git+https://github.com/om29dev/om29dev.git"
   },
   "bugs": {
-    "url": "https://github.com/om29dev/om29dev.github.io/issues"
+    "url": "https://github.com/om29dev/om29dev/issues"
   },
-  "homepage": "https://om29dev.github.io",
+  "homepage": "https://om29dev.vercel.app",
   "dependencies": {
     "jspdf": "^4.2.1",
     "lucide-react": "^1.59.0",

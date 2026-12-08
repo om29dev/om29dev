@@ -14,9 +14,9 @@ export const personalInfo = {
   tagline: 'Backend & Full-Stack Development | Cloud Systems | AI/ML',
   shortBio: 'Curious about what can be built, improved, or engineered differently. Hands-on builder focused on taking ideas from initial concepts to functional prototypes: architecting scalable web backends, training edge computer vision models, and engineering distributed IoT hardware.',
   about: [
-    'Curious about what can be built, improved, or engineered differently. I am an Information Technology student at Pimpri Chinchwad College of Engineering (PCCOE) focused on turning concepts into reliable, production-ready solutions.',
-    'My approach to learning is strictly hands-on: diving beyond theory to build systems from the ground up, understanding architectural tradeoffs, and iterating under real-world constraints. I enjoy taking on unfamiliar challenges across backend architecture, edge AI models, and IoT telemetry.',
-    'Always open to technical internships, engineering collaborations, open-source initiatives, and challenging projects.'
+    'I am an Information Technology student at Pimpri Chinchwad College of Engineering (PCCOE) who builds end-to-end software across backend systems, mobile apps, and applied AI.',
+    'My work spans FastAPI and Spring Boot services, Flutter mobile applications, edge computer vision pipelines, and ESP32-based IoT telemetry. I focus on practical architecture, clean code, and shipping reliable prototypes.',
+    'Open to software engineering internships, open-source collaborations, and challenging technical projects.'
   ],
   education: {
     institution: "Pimpri Chinchwad College of Engineering (PCCOE)",
