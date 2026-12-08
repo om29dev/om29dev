@@ -1,0 +1,60 @@
+{
+  "pullRequests": [
+    {
+      "organization": "OWASP",
+      "repository": "cve-lite-cli",
+      "title": "fix(overrides): preserve finished OA010 batch results on later failure",
+      "number": 1873,
+      "url": "https://github.com/OWASP/cve-lite-cli/pull/1873"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "Add OTLP metric temporality and default histogram aggregation configuration",
+      "number": 1744,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1744"
+    },
+    {
+      "organization": "microsoft",
+      "repository": "winget-pkgs",
+      "title": "Update: Corsair.iCUE.5 to 5.54.46",
+      "number": 494426,
+      "url": "https://github.com/microsoft/winget-pkgs/pull/494426"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "Avoid attribute stringification for collections with nulls, maps, and primitive arrays",
+      "number": 1707,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1707"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "Add OtlpEndpoint.Metrics and OtlpClient.exportMetrics",
+      "number": 1743,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1743"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "Add OTLP metric protobuf serialization and response deserialization",
+      "number": 1742,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1742"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "Allow 0 for timeoutMs and scheduleDelay",
+      "number": 1685,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1685"
+    },
+    {
+      "organization": "lingdojo",
+      "repository": "kana-dojo",
+      "title": "content: add new video game quote",
+      "number": 34798,
+      "url": "https://github.com/lingdojo/kana-dojo/pull/34798"
+    }
+  ]
+}
