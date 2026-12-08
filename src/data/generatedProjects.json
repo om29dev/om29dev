@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1073551829,
+    "name": "astrolog",
+    "fullName": "om29dev/astrolog",
+    "description": "AstroLog is a web application that enables users to interact with a space mission database through natural language. It uses Google's Gemini AI to translate user questions into SQL queries, execute them on an SQLite database, and display the results in a clean, chat-style interface.",
+    "url": "https://github.com/om29dev/astrolog",
+    "topics": [],
+    "language": "JavaScript",
+    "stars": 3,
+    "updatedAt": "2026-10-14T16:18:54Z",
+    "latestRelease": null
+  },
+  {
+    "id": 1366321979,
+    "name": "niriksha",
+    "fullName": "om29dev/niriksha",
+    "description": "NIRIKSHA: Smart IoT Mesh Telemetry, Gas & Hazard Monitoring System with Offline Edge Intelligence",
+    "url": "https://github.com/om29dev/niriksha",
+    "topics": [
+      "esp32",
+      "fastapi",
+      "iot",
+      "mesh-networks",
+      "mqtt",
+      "ollama",
+      "react",
+      "timescaledb"
+    ],
+    "language": "TypeScript",
+    "stars": 1,
+    "updatedAt": "2026-10-23T19:30:11Z",
+    "latestRelease": null
+  },
+  {
+    "id": 1353495262,
+    "name": "Nivora",
+    "fullName": "om29dev/Nivora",
+    "description": "An AI-powered Android development workstation built with Flutter, featuring on-device and cloud AI coding assistants, Git integration, terminal access, code editing, live preview, and mobile development toolchains.",
+    "url": "https://github.com/om29dev/Nivora",
+    "topics": [
+      "ai-agent",
+      "ai-coding",
+      "android",
+      "code-editor",
+      "dart",
+      "developer-tools",
+      "docker",
+      "flutter",
+      "git-integration",
+      "live-preview",
+      "llm",
+      "mobile-ide",
+      "nix",
+      "offline-first",
+      "terminal",
+      "termux"
+    ],
+    "language": "Dart",
+    "stars": 3,
+    "updatedAt": "2026-10-14T16:18:38Z",
+    "latestRelease": {
+      "name": "Nivora v1.0.0 | First Release",
+      "tagName": "v1.0.0",
+      "url": "https://github.com/om29dev/Nivora/releases/tag/v1.0.0",
+      "publishedAt": "2026-10-11T14:09:33Z"
+    }
+  },
+  {
+    "id": 1485778987,
+    "name": "probetrail",
+    "fullName": "om29dev/probetrail",
+    "description": "Linux Hardware Lifecycle & Diagnostics Platform - Trace every device. Find every failure.",
+    "url": "https://github.com/om29dev/probetrail",
+    "topics": [
+      "developer-tools",
+      "device-discovery",
+      "device-management",
+      "diagnostics",
+      "go",
+      "hardware-diagnostics",
+      "hardware-monitoring",
+      "kernel-events",
+      "linux",
+      "netlink",
+      "sqlite",
+      "sysfs",
+      "system-monitoring",
+      "terminal-ui",
+      "udev"
+    ],
+    "language": "Go",
+    "stars": 0,
+    "updatedAt": "2026-12-06T14:34:53Z",
+    "latestRelease": null
+  },
+  {
+    "id": 1084418119,
+    "name": "server",
+    "fullName": "om29dev/server",
+    "description": "Spring Boot REST API for a classroom-based quiz portal with role-based authentication, classroom management, PDF-based MCQ tests, answer submissions, and result tracking using Spring Data JPA and Hibernate.",
+    "url": "https://github.com/om29dev/server",
+    "topics": [
+      "classroom-management",
+      "hibernate",
+      "java",
+      "maven",
+      "mysql",
+      "pdfbox",
+      "postgresql",
+      "quiz-portal",
+      "rest-api",
+      "spring-boot",
+      "spring-data-jpa",
+      "spring-security"
+    ],
+    "language": "Java",
+    "stars": 3,
+    "updatedAt": "2026-10-14T16:18:33Z",
+    "latestRelease": null
+  },
+  {
+    "id": 1414012815,
+    "name": "tessiq",
+    "fullName": "om29dev/tessiq",
+    "description": "Tessiq is a minimalist number puzzle game where every move counts. Select tiles to reach target sums, solve challenges with fewer moves, and sharpen your logic with backtracking-powered gameplay. Built with Flutter, designed for offline play.",
+    "url": "https://github.com/om29dev/tessiq",
+    "topics": [
+      "algorithms",
+      "backtracking",
+      "flutter",
+      "game-development",
+      "sumofsubset"
+    ],
+    "language": "Dart",
+    "stars": 1,
+    "updatedAt": "2026-10-16T04:43:18Z",
+    "latestRelease": {
+      "name": "TESSIQ v1.0.0 - The Number Puzzle Challenge",
+      "tagName": "v1.0.0",
+      "url": "https://github.com/om29dev/tessiq/releases/tag/v1.0.0",
+      "publishedAt": "2026-10-11T06:45:08Z"
+    }
+  },
+  {
+    "id": 1404058967,
+    "name": "weedsight",
+    "fullName": "om29dev/weedsight",
+    "description": "AI-powered weed detection using YOLO26 and the MH-Weed16 dataset, with computer vision, agronomic feature engineering, model optimization, and edge deployment for precision agriculture.",
+    "url": "https://github.com/om29dev/weedsight",
+    "topics": [
+      "computer-vision",
+      "deep-learning",
+      "edge-ai",
+      "machine-learning",
+      "object-detection",
+      "onnx",
+      "precision-agriculture",
+      "python",
+      "pytorch",
+      "smart-farming",
+      "weed-detection",
+      "yolo26"
+    ],
+    "language": "Jupyter Notebook",
+    "stars": 1,
+    "updatedAt": "2026-10-14T19:53:45Z",
+    "latestRelease": null
+  }
+]
