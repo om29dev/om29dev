@@ -21,7 +21,7 @@
   "homepage": "https://om29dev.vercel.app",
   "dependencies": {
     "jspdf": "^4.2.1",
-    "lucide-react": "^1.59.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
