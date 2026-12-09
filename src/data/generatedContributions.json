@@ -1,6 +1,34 @@
 {
   "pullRequests": [
     {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "fix(metrics): validate selector agreement in CompositeMetricExporter",
+      "number": 1839,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1839"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "feat(metrics): add InMemoryMetricExporter",
+      "number": 1838,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1838"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "feat(metrics): let metric exporters supply temporality and default aggregation",
+      "number": 1831,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1831"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "feat(metrics): add StdoutMetricExporter",
+      "number": 1823,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1823"
+    },
+    {
       "organization": "OWASP",
       "repository": "cve-lite-cli",
       "title": "fix(overrides): preserve finished OA010 batch results on later failure",
