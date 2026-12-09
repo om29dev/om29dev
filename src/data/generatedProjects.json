@@ -33,40 +33,6 @@
     "latestRelease": null
   },
   {
-    "id": 1353495262,
-    "name": "Nivora",
-    "fullName": "om29dev/Nivora",
-    "description": "An AI-powered Android development workstation built with Flutter, featuring on-device and cloud AI coding assistants, Git integration, terminal access, code editing, live preview, and mobile development toolchains.",
-    "url": "https://github.com/om29dev/Nivora",
-    "topics": [
-      "ai-agent",
-      "ai-coding",
-      "android",
-      "code-editor",
-      "dart",
-      "developer-tools",
-      "docker",
-      "flutter",
-      "git-integration",
-      "live-preview",
-      "llm",
-      "mobile-ide",
-      "nix",
-      "offline-first",
-      "terminal",
-      "termux"
-    ],
-    "language": "Dart",
-    "stars": 3,
-    "updatedAt": "2026-10-14T16:18:38Z",
-    "latestRelease": {
-      "name": "Nivora v1.0.0 | First Release",
-      "tagName": "v1.0.0",
-      "url": "https://github.com/om29dev/Nivora/releases/tag/v1.0.0",
-      "publishedAt": "2026-10-11T14:09:33Z"
-    }
-  },
-  {
     "id": 1485778987,
     "name": "probetrail",
     "fullName": "om29dev/probetrail",
@@ -141,30 +107,5 @@
       "url": "https://github.com/om29dev/tessiq/releases/tag/v1.0.0",
       "publishedAt": "2026-10-11T06:45:08Z"
     }
-  },
-  {
-    "id": 1404058967,
-    "name": "weedsight",
-    "fullName": "om29dev/weedsight",
-    "description": "AI-powered weed detection using YOLO26 and the MH-Weed16 dataset, with computer vision, agronomic feature engineering, model optimization, and edge deployment for precision agriculture.",
-    "url": "https://github.com/om29dev/weedsight",
-    "topics": [
-      "computer-vision",
-      "deep-learning",
-      "edge-ai",
-      "machine-learning",
-      "object-detection",
-      "onnx",
-      "precision-agriculture",
-      "python",
-      "pytorch",
-      "smart-farming",
-      "weed-detection",
-      "yolo26"
-    ],
-    "language": "Jupyter Notebook",
-    "stars": 1,
-    "updatedAt": "2026-10-14T19:53:45Z",
-    "latestRelease": null
   }
 ]
