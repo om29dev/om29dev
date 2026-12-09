@@ -289,6 +289,17 @@ const curatedProjects: Project[] = [
     githubUrl: 'https://github.com/om29dev/FinMate',
     metrics: 'AI-assisted expense & investing workflows',
   },
+  {
+    id: 'clubmate',
+    title: 'Clubmate',
+    subtitle: 'AI-Powered Event & College Club Management Platform',
+    category: 'mobile',
+    featured: true,
+    description: 'A full-stack, AI-powered event and college club management platform built with Flutter, FastAPI, Supabase, and Google Gemini. It streamlines club coordination with role-based access control, smart task recommendations, AI event planning, real-time WebSocket club messaging, role-restricted finance tracking, alumni mentorship connections, and a resume builder.',
+    tags: ['Flutter', 'Dart', 'FastAPI', 'Python', 'Supabase', 'PostgreSQL', 'Google Gemini', 'WebSockets'],
+    githubUrl: 'https://github.com/om29dev/Clubmate',
+    metrics: 'Full-stack club, event & AI workflow hub',
+  },
 ];
 
 const generatedRepositories: RepositoryMetadata[] = generatedRepositoryData;
