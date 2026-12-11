@@ -3,6 +3,13 @@
     {
       "organization": "open-telemetry",
       "repository": "opentelemetry-kotlin",
+      "title": "feat(metrics): expose public otlpHttpMetricExporter API",
+      "number": 1871,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1871"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
       "title": "fix(metrics): validate selector agreement in CompositeMetricExporter",
       "number": 1839,
       "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1839"
