@@ -34,3 +34,5 @@
 </p>
 
 ### Explore my work and projects on my [Portfolio](https://om29dev.vercel.app).
+
+[See My Merged OSS Contributions →](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aom29dev+-user%3Aom29dev+merged%3A%3E%3D2026-06-01&type=pullrequests)
