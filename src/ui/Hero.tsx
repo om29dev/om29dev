@@ -39,8 +39,10 @@ export const Hero: React.FC = () => {
 
       <motion.div className="figure" style={{ y: drop }}>
         <motion.div className="frame" style={{ rotateX: rx, rotateY: ry }}>
+          <div className="orbits">
           <div className="orbit"><i /></div>
-          <div className="orbit inner"><i /></div>
+            <div className="orbit inner"><i /></div>
+          </div>
           <b /><b /><b /><b />
           <img src="./om-portrait.webp" alt={personalInfo.name} width={800} height={800} fetchPriority="high" />
           <span className="tag t1">1st · Alphabyte 3.0</span>

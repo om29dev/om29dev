@@ -95,6 +95,8 @@ img { max-width: 100%; display: block; }
 .frame > b:nth-of-type(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
 .frame > b:nth-of-type(3) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
 .frame > b:nth-of-type(4) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+/* The clip keeps a turning ring's corners from widening the page. */
+.orbits { position: absolute; inset: 0; overflow: clip; }
 .orbit { position: absolute; inset: 6%; border: 1px solid var(--line); border-radius: 50%; animation: spin 24s linear infinite; }
 .orbit.inner { inset: 18%; border-style: dashed; animation-duration: 36s; animation-direction: reverse; }
 .orbit i { position: absolute; top: 13%; left: 13%; width: 9px; height: 9px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 16px var(--acc); }
