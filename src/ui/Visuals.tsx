@@ -61,7 +61,7 @@ const Mesh: React.FC = () => {
           );
         })}
       </svg>
-      <p className="caption">{d ? 'Click a node to knock it out. The mesh finds another way.' : 'No route left. Bring a node back.'}</p>
+      <p className="caption">{d ? 'Tap a node to knock it out.' : 'No route left. Bring a node back.'}</p>
     </>
   );
 };
@@ -112,7 +112,6 @@ const Galaxy: React.FC = () => {
   return (
     <>
       <canvas ref={ref} aria-label="Rotating 3D dependency graph illustration" role="img" />
-      <p className="caption">A codebase as a graph: files are points, imports are links.</p>
     </>
   );
 };
@@ -139,7 +138,6 @@ const Vision: React.FC = () => (
       ))}
       <rect x="0" y="0" width="2" height="310" className="scan" />
     </svg>
-    <p className="caption">YOLO26 finds each plant and names it, on the device.</p>
   </>
 );
 
@@ -167,7 +165,6 @@ const Terminal: React.FC = () => {
       <pre ref={ref} className="term" role="img" aria-label="Terminal illustration of repository scanning and AI help">
         {full.slice(0, n)}<span className="cursor">▍</span>
       </pre>
-      <p className="caption">A coding workstation that fits in your hand.</p>
     </>
   );
 };

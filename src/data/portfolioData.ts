@@ -431,42 +431,42 @@ export const projects: Project[] = [
 export const skillGroups: SkillGroup[] = [
   {
     category: "Backend & Cloud",
-    level: "Proven",
+    level: 4,
     abilities: ["Design REST APIs and database schemas", "Role-based login and access control", "Real-time updates over WebSockets"],
     proof: "Led backend and database design for the Alphabyte 3.0 winning team.",
     skills: ["Python", "FastAPI", "Java", "Spring Boot", "Node.js", "Express", "PostgreSQL", "MongoDB", "SQLite"]
   },
   {
     category: "Open Source",
-    level: "Proven",
+    level: 4,
     abilities: ["Work inside large, reviewed codebases", "Build metric exporters and OTLP serialization", "Ship fixes with tests that maintainers accept"],
     proof: "11 merged pull requests in OpenTelemetry Kotlin, plus OWASP and KubeStellar.",
     skills: ["Kotlin", "OpenTelemetry", "OTLP", "Protobuf", "Git", "GitHub"]
   },
   {
     category: "IoT & Embedded",
-    level: "Proven",
+    level: 4,
     abilities: ["Program ESP32 sensor nodes", "Build self-healing mesh networks", "Stream live telemetry and hazard alerts"],
     proof: "NIRIKSHA: SIH 2026 national finalist and IEEE InvEnt prize.",
     skills: ["ESP32", "C++", "Arduino", "painlessMesh", "MQTT"]
   },
   {
     category: "AI & Edge Vision",
-    level: "Working",
+    level: 3,
     abilities: ["Train and compare detection models", "Export models for edge devices", "Add cloud or local LLMs to products"],
     proof: "Benchmarked 7 YOLO26 variants on 15 weed classes.",
     skills: ["PyTorch", "YOLO26", "OpenCV", "ONNX", "Gemini", "Ollama"]
   },
   {
     category: "Frontend & Mobile",
-    level: "Working",
+    level: 4,
     abilities: ["Build cross-platform Android apps", "Build responsive dashboards and sites", "Add interactive 3D in the browser"],
     proof: "Nivora, KrishiMitra, Semantic Intel.",
     skills: ["Flutter", "Dart", "React", "Next.js", "TypeScript", "Tailwind CSS", "Three.js"]
   },
   {
     category: "Tools & DevOps",
-    level: "Learning",
+    level: 2,
     abilities: ["Containerize applications", "Set up CI with GitHub Actions", "Deploy on AWS and Vercel"],
     proof: "Civic Voice on AWS; ProbeTrail, a Linux diagnostics tool in Go.",
     skills: ["Docker", "AWS", "GitHub Actions", "Vercel", "Linux", "Go"]

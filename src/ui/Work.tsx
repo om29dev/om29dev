@@ -11,7 +11,7 @@ const facts: Record<string, { what: string; result: string; stack: string[] }> =
   niriksha: { what: 'Sensor mesh that warns of floods, leaks, gas, fire and pole tilt.', result: 'SIH 2026 national finalist', stack: ['ESP32', 'FastAPI', 'React', 'PostgreSQL'] },
   'semantic-intel': { what: '3D map of a codebase, with AI that explains it.', result: '1st place, Alphabyte 3.0 (team)', stack: ['Next.js', 'Tree-sitter', 'Three.js', 'Ollama'] },
   weedsight: { what: 'Detects 15 kinds of weed in field images, on edge devices.', result: '7 model variants benchmarked', stack: ['PyTorch', 'YOLO26', 'OpenCV', 'ONNX'] },
-  nivora: { what: 'Code, run, debug and ask AI, all on an Android phone.', result: '18k+ lines of Flutter and Dart', stack: ['Flutter', 'Riverpod', 'Gemini', 'On-device AI'] },
+  nivora: { what: 'Code, run, debug and ask AI, all on an Android phone.', result: 'v1.0.0 released, Oct 2026 (team)', stack: ['Flutter', 'Riverpod', 'Gemini', 'On-device AI'] },
 };
 
 const Source: React.FC<{ project: Project }> = ({ project }) =>
@@ -60,6 +60,7 @@ export const Work: React.FC = () => {
   const [filter, setFilter] = useState<string>('all');
   const [open, setOpen] = useState<string | null>(null);
   const flagships = flagshipIds.map((id) => projects.find((p) => p.id === id)!);
+  const [all, setAll] = useState(false);
   const listed = projects.filter((p) => inGroup(p, filter));
 
   return (
@@ -72,14 +73,14 @@ export const Work: React.FC = () => {
           <h3>All projects</h3>
           <div className="pills" role="group" aria-label="Filter projects">
             {filters.map(([value, label]) => (
-              <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label} ({projects.filter((p) => inGroup(p, value)).length})</button>
+              <button key={value} type="button" aria-pressed={filter === value} onClick={() => { setFilter(value); setAll(false); }}>{label} ({projects.filter((p) => inGroup(p, value)).length})</button>
             ))}
           </div>
         </div>
         <ul className="index">
           <AnimatePresence initial={false} mode="popLayout">
-            {listed.map((p) => (
-              <motion.li key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            {(all ? listed : listed.slice(0, 5)).map((p) => (
+              <motion.li key={p.id} layout initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
                 <button type="button" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? null : p.id)}>
                   <strong>{p.title}</strong>
                   <span>{p.tags.slice(0, 3).join(' · ')}</span>
@@ -89,7 +90,7 @@ export const Work: React.FC = () => {
                   {open === p.id && (
                     <motion.div className="more" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }}>
                       <p className="muted small">{p.subtitle}</p>
-                      <p>{p.description.split(/(?<=\.)\s/).slice(0, 2).join(' ')}</p>
+                      <p>{p.description.split(/(?<=\.)\s/)[0]}</p>
                       <p className="more-links">
                         <Source project={p} />
                         {p.liveUrl && <a className="link" href={p.liveUrl} target="_blank" rel="noreferrer">Live <ArrowUpRight size={15} /></a>}
@@ -101,6 +102,11 @@ export const Work: React.FC = () => {
             ))}
           </AnimatePresence>
         </ul>
+        {listed.length > 5 && (
+          <button type="button" className="btn more-btn" aria-expanded={all} onClick={() => setAll(!all)}>
+            {all ? 'Show fewer' : `Show all ${listed.length} projects`}
+          </button>
+        )}
       </Reveal>
     </section>
   );

@@ -94,7 +94,8 @@ export interface Certification {
 
 export interface SkillGroup {
   category: string;
-  level: 'Proven' | 'Working' | 'Learning';
+  /** 1 to 5. */
+  level: number;
   abilities: string[];
   proof: string;
   skills: string[];

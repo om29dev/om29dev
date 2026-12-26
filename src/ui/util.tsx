@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react';
 
 const glyphs = '!<>-_\\/[]{}=+*^?#01';
 
@@ -46,9 +46,17 @@ export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; class
   </motion.div>
 );
 
-export const Head: React.FC<{ path: string; title: string }> = ({ path, title }) => (
-  <header className="head">
-    <p className="path">{path}</p>
-    <h2><Scramble text={title} /></h2>
-  </header>
-);
+export const Head: React.FC<{ path: string; title: string }> = ({ path, title }) => {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 35%'] });
+  const x = useTransform(scrollYProgress, [0, 1], [-90, 0]);
+  const still = useReducedMotion();
+
+  return (
+    <header className="head" ref={ref}>
+      <p className="path">{path}</p>
+      <motion.h2 style={still ? undefined : { x }}><Scramble text={title} /></motion.h2>
+      <motion.i style={{ scaleX: scrollYProgress }} />
+    </header>
+  );
+};

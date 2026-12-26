@@ -63,6 +63,8 @@ test('lists every certificate and opens one', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto('/');
+  await expect(page.locator('.gallery li')).toHaveCount(5);
+  await page.getByRole('button', { name: 'Show all 16 certificates' }).click();
   await expect(page.locator('.gallery li')).toHaveCount(16);
   await page.getByRole('button', { name: /Java Masterclass/ }).click();
   await expect(page.getByRole('link', { name: /Verify/ })).toBeVisible();
@@ -72,6 +74,8 @@ test('lists every certificate and opens one', async ({ page }) => {
 test('lists every mobile project under Mobile Development', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Mobile Development/ }).click();
+  await expect(page.locator('.index strong')).toHaveCount(5);
+  await page.getByRole('button', { name: 'Show all 8 projects' }).click();
   await expect(page.locator('.index strong')).toHaveText(
     ['Nivora', 'GatiGo', 'KrishiMitra', 'Civic Voice', 'Vatsalya', 'FinMate', 'Clubmate', 'TESSIQ']);
 });

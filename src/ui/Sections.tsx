@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, animate, motion, useInView, useReducedMotion } from 'motion/react';
+import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { ArrowUpRight, Download, Github, Linkedin, Mail, Send, X } from './icons';
 import generated from '../data/generatedContributions.json';
 import { certifications, educationList, personalInfo, skillGroups } from '../data/portfolioData';
@@ -61,7 +61,8 @@ export const OpenSource: React.FC = () => {
   );
 };
 
-const levels = { Learning: 1, Working: 2, Proven: 3 };
+const levelNames = ['Learning', 'Familiar', 'Working', 'Strong', 'Expert'];
+const scale = [1, 2, 3, 4, 5];
 
 export const Skills: React.FC = () => {
   const [active, setActive] = useState(0);
@@ -75,8 +76,8 @@ export const Skills: React.FC = () => {
           {skillGroups.map((g, i) => (
             <button key={g.category} type="button" role="tab" id={`tab-${i}`} aria-selected={i === active} aria-controls="skill-panel" onClick={() => setActive(i)}>
               <span>{g.category}</span>
-              <span className="meter" aria-label={g.level}>
-                {[1, 2, 3].map((s) => <i key={s} className={s <= levels[g.level] ? 'on' : ''} />)}
+              <span className="meter" role="img" aria-label={`${g.level} out of 5`}>
+                {scale.map((s) => <i key={s} className={s <= g.level ? 'on' : ''} />)}
               </span>
               {i === active && <motion.b layoutId="tab-mark" />}
             </button>
@@ -85,15 +86,20 @@ export const Skills: React.FC = () => {
         <div id="skill-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="tab-body">
           <AnimatePresence mode="wait">
             <motion.div key={group.category} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.2 }}>
-              <p className="path">level: {group.level.toLowerCase()}</p>
+              <p className="level">
+                <span className="meter big-meter" aria-hidden="true">
+                  {scale.map((s) => (
+                    <motion.i key={s} className={s <= group.level ? 'on' : ''} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: s * 0.07 }} />
+                  ))}
+                </span>
+                {group.level}/5 · {levelNames[group.level - 1]}
+              </p>
               <ul className="abilities">{group.abilities.map((a) => <li key={a}>{a}</li>)}</ul>
-              <p className="proof">{group.proof}</p>
               <ul className="chips">{group.skills.map((s) => <li key={s}>{s}</li>)}</ul>
             </motion.div>
           </AnimatePresence>
         </div>
       </Reveal>
-      <p className="muted small">Proven: merged upstream or recognised in competition. Working: built complete projects. Learning: still growing.</p>
     </section>
   );
 };
@@ -146,6 +152,7 @@ export const Certificates: React.FC = () => {
   const [filter, setFilter] = useState('all');
   const dialog = useRef<HTMLDialogElement>(null);
   const [shown, setShown] = useState<Certification | null>(null);
+  const [all, setAll] = useState(false);
   const list = certifications.filter((c) => filter === 'all' || c.category === filter);
   const filters = [['all', 'All'], ['competitions', 'Competitions'], ['courses', 'Courses & internship'], ['workshops', 'Workshops & volunteering']];
 
@@ -154,22 +161,26 @@ export const Certificates: React.FC = () => {
       <Head path="05 / certificates" title="Certificates and courses" />
       <div className="pills" role="group" aria-label="Filter certificates">
         {filters.map(([value, label]) => (
-          <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>
+          <button key={value} type="button" aria-pressed={filter === value} onClick={() => { setFilter(value); setAll(false); }}>
             {label} ({certifications.filter((c) => value === 'all' || c.category === value).length})
           </button>
         ))}
       </div>
       <ul className="gallery">
-        {list.map((c) => (
-          <li key={c.id}>
+        {(all ? list : list.slice(0, 5)).map((c, i) => (
+          <motion.li key={c.id} initial={{ opacity: 0, y: 40, rotate: -2 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ delay: (i % 5) * 0.08 }}>
             <button type="button" onClick={() => { setShown(c); dialog.current!.showModal(); }}>
               <img src={thumb(c.previewUrl)} alt="" width={520} height={368} loading="lazy" decoding="async" />
               <strong>{c.title}</strong>
-              <span>{c.issuer}</span>
             </button>
-          </li>
+          </motion.li>
         ))}
       </ul>
+      {list.length > 5 && (
+        <button type="button" className="btn more-btn" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? 'Show fewer' : `Show all ${list.length} certificates`}
+        </button>
+      )}
       <dialog ref={dialog} data-lenis-prevent className="lightbox" aria-label={shown?.title} onClick={(e) => e.target === dialog.current && dialog.current!.close()} onClose={() => setShown(null)}>
         <div>
           <p>{shown?.title}</p>
@@ -190,12 +201,20 @@ export const Certificates: React.FC = () => {
   );
 };
 
-export const About: React.FC = () => (
+export const About: React.FC = () => {
+  const line = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: line, offset: ['start 85%', 'end 55%'] });
+  const drawn = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
+  return (
   <section id="resume" className="wrap">
     <Head path="06 / resume" title="Background" />
     <div className="split">
       <Reveal>
+        <div className="timeline" ref={line}>
+        <motion.i style={{ scaleY: drawn }} />
         <ul className="edu">
+          <li><time>Ended March 2025</time><strong>AI intern (hybrid)</strong><span>My Job Grow, with IIT Bombay Techfest</span><em>2 months</em></li>
           {educationList.map((e) => (
             <li key={e.id}>
               <time>{e.period}</time>
@@ -204,8 +223,8 @@ export const About: React.FC = () => (
               <em>{e.score}</em>
             </li>
           ))}
-          <li><time>Ended March 2025</time><strong>AI intern (hybrid)</strong><span>My Job Grow, with IIT Bombay Techfest</span><em>2 months</em></li>
         </ul>
+        </div>
         <div className="actions">
           <a className="btn solid" href="./Om-Bharambe-Resume.pdf" download><Download size={16} /> Download résumé</a>
           <a className="btn" href="./Om-Bharambe-Resume.pdf" target="_blank" rel="noreferrer">View PDF</a>
@@ -218,14 +237,14 @@ export const About: React.FC = () => (
       </Reveal>
     </div>
   </section>
-);
+  );
+};
 
 export const Contact: React.FC = () => (
   <footer id="contact" className="wrap contact">
     <Reveal>
       <p className="path">07 / contact</p>
       <h2><Scramble text="Let's build something." /></h2>
-      <p className="lead">Open to software engineering internships and open-source collaboration. Based in Pune, IST.</p>
       <a className="mail" href={`mailto:${personalInfo.contacts.email}`}>{personalInfo.contacts.email} <ArrowUpRight size={24} /></a>
       <div className="actions">
         <a className="btn" href={personalInfo.contacts.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a>
