@@ -168,9 +168,7 @@ export const Education: React.FC = () => {
                     </button>
                   </div>
                 ) : (
-                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                    B.Tech Program Active
-                  </span>
+                  <span />
                 )}
 
                 {item.scoreLabel && (

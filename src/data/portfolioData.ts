@@ -73,7 +73,7 @@ export const siteContent = {
     education: {
       eyebrow: 'Academic Background',
       title: 'Education',
-      description: 'Formal undergraduate engineering studies, secondary milestones, and verified board credentials.'
+      description: 'Formal undergraduate engineering studies, and secondary education results.'
     },
     certifications: {
       eyebrow: 'Verified Credentials',
@@ -556,7 +556,6 @@ export const educationList: EducationItem[] = [
     badge: 'Undergraduate Program',
     logoUrl: './education/pccoe-pune-logo.webp',
     details: 'Pursuing undergraduate engineering with core emphasis on distributed systems, data structures, cloud computing, and embedded IoT architectures.',
-    previewUrl: './education/om-bharambe-pccoe-btech-grade-report.webp',
     subjects: [
       'Object-Oriented Programming (Grade O)',
       'Data Science Laboratory (Grade O)',
@@ -579,7 +578,6 @@ export const educationList: EducationItem[] = [
     scoreLabel: 'Score: 521 / 600 Marks',
     badge: 'HSC Science',
     details: 'Completed Higher Secondary Certificate in Science under Maharashtra State Board (Nashik Divisional Board) with First Class Distinction.',
-    previewUrl: './education/om-bharambe-hsc-12th-marksheet.webp',
     subjects: [
       'Information Technology (91/100)',
       'Mathematics & Statistics (91/100)',
@@ -601,7 +599,6 @@ export const educationList: EducationItem[] = [
     badge: 'SSC Board Exam',
     logoUrl: './education/st-lawrence-school-nashik.webp',
     details: 'Completed Secondary School Certificate under Maharashtra State Board (Nashik Divisional Board) with First Class Distinction.',
-    previewUrl: './education/om-bharambe-ssc-10th-marksheet.webp',
     subjects: [
       'Social Sciences (95/100)',
       'English (92/100)',
