@@ -48,14 +48,19 @@ const Panel: React.FC<{ project: Project; index: number }> = ({ project, index }
   );
 };
 
-const filters = [['all', 'All'], ['backend', 'Backend'], ['systems', 'Systems'], ['ai', 'AI'], ['mobile', 'Mobile']] as const;
+const filters = [
+  ['all', 'All'], ['backend', 'Backend & Full-Stack'], ['systems', 'Systems & Cloud'],
+  ['ai', 'AI & Machine Learning'], ['mobile', 'Mobile Development'],
+] as const;
+
+const inGroup = (p: Project, group: string) =>
+  group === 'all' || p.category === group || (p.alsoIn?.includes(group as Project['category']) ?? false);
 
 export const Work: React.FC = () => {
   const [filter, setFilter] = useState<string>('all');
   const [open, setOpen] = useState<string | null>(null);
-  const [all, setAll] = useState(false);
   const flagships = flagshipIds.map((id) => projects.find((p) => p.id === id)!);
-  const rest = projects.filter((p) => !flagshipIds.includes(p.id) && (filter === 'all' || p.category === filter));
+  const listed = projects.filter((p) => inGroup(p, filter));
 
   return (
     <section id="work" className="wrap">
@@ -64,16 +69,16 @@ export const Work: React.FC = () => {
 
       <Reveal>
         <div className="row-head">
-          <h3>More projects</h3>
+          <h3>All projects</h3>
           <div className="pills" role="group" aria-label="Filter projects">
             {filters.map(([value, label]) => (
-              <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>
+              <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label} ({projects.filter((p) => inGroup(p, value)).length})</button>
             ))}
           </div>
         </div>
         <ul className="index">
           <AnimatePresence initial={false} mode="popLayout">
-            {(all ? rest : rest.slice(0, 5)).map((p) => (
+            {listed.map((p) => (
               <motion.li key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <button type="button" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? null : p.id)}>
                   <strong>{p.title}</strong>
@@ -85,7 +90,10 @@ export const Work: React.FC = () => {
                     <motion.div className="more" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }}>
                       <p className="muted small">{p.subtitle}</p>
                       <p>{p.description.split(/(?<=\.)\s/).slice(0, 2).join(' ')}</p>
-                      <Source project={p} />
+                      <p className="more-links">
+                        <Source project={p} />
+                        {p.liveUrl && <a className="link" href={p.liveUrl} target="_blank" rel="noreferrer">Live <ArrowUpRight size={15} /></a>}
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -93,11 +101,6 @@ export const Work: React.FC = () => {
             ))}
           </AnimatePresence>
         </ul>
-        {rest.length > 5 && (
-          <button type="button" className="link show-all" aria-expanded={all} onClick={() => setAll(!all)}>
-            {all ? 'Show fewer' : `Show all ${rest.length}`}
-          </button>
-        )}
       </Reveal>
     </section>
   );

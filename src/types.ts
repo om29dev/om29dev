@@ -51,6 +51,8 @@ export interface Project {
   subtitle: string;
   description: string;
   category: Exclude<ProjectCategory, 'all'>;
+  /** Further categories the project also belongs to. */
+  alsoIn?: Exclude<ProjectCategory, 'all'>[];
   tags: string[];
   githubUrl?: string;
   repositoryVisibility?: 'public' | 'private';

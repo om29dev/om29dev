@@ -8,7 +8,7 @@ test('leads with the four flagship projects in order', async ({ page }) => {
 
 test('filters and expands the other projects', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Backend', exact: true }).click();
+  await page.getByRole('button', { name: /Backend & Full-Stack/ }).click();
   const quiz = page.getByRole('button', { name: /Quiz Portal Server/ });
   await quiz.click();
   await expect(quiz).toHaveAttribute('aria-expanded', 'true');
@@ -67,4 +67,11 @@ test('lists every certificate and opens one', async ({ page }) => {
   await page.getByRole('button', { name: /Java Masterclass/ }).click();
   await expect(page.getByRole('link', { name: /Verify/ })).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('lists every mobile project under Mobile Development', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Mobile Development/ }).click();
+  await expect(page.locator('.index strong')).toHaveText(
+    ['Nivora', 'GatiGo', 'KrishiMitra', 'Civic Voice', 'Vatsalya', 'FinMate', 'Clubmate', 'TESSIQ']);
 });

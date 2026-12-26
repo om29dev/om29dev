@@ -144,7 +144,7 @@ img { max-width: 100%; display: block; }
 .index li > button:hover { padding-left: 16px; background: rgba(var(--acc-rgb), 0.06); }
 .index strong { font: 500 19px var(--display); } .index span { font: 12px var(--mono); color: var(--mut); }
 .index i { font: 400 22px var(--mono); color: var(--acc); }
-.more { overflow: hidden; } .more > * { margin: 0 6px 12px; max-width: 70ch; } .more > .link { margin-bottom: 20px; }
+.more { overflow: hidden; } .more > * { margin: 0 6px 12px; max-width: 70ch; } .more > .more-links { display: flex; gap: 22px; margin-bottom: 20px; }
 
 .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
 .big { font: 700 clamp(90px, 14vw, 170px)/0.9 var(--display); color: var(--acc); }
@@ -223,5 +223,4 @@ dialog[open] { animation: pop 0.2s ease-out; } @keyframes pop { from { opacity: 
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .packet { display: none; } }
-.show-all { margin-top: 16px; }
 .gallery strong, .gallery span { overflow-wrap: anywhere; }
