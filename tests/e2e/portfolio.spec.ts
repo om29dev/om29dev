@@ -79,3 +79,24 @@ test('lists every mobile project under Mobile Development', async ({ page }) => 
   await expect(page.locator('.index strong')).toHaveText(
     ['Nivora', 'GatiGo', 'KrishiMitra', 'Civic Voice', 'Vatsalya', 'FinMate', 'Clubmate', 'TESSIQ']);
 });
+
+test('sections move into place as the page scrolls', async ({ page }) => {
+  await page.goto('/');
+  const row = page.locator('#awards .ledger li').first();
+  await expect(row).toHaveCSS('opacity', '0');
+  await row.evaluate((e) => window.scrollTo({ top: (e as HTMLElement).offsetTop + e.closest('section')!.offsetTop - 200, behavior: 'instant' }));
+  await expect(row).toHaveCSS('opacity', '1');
+});
+
+test('the last block is fully shown at the bottom of the page', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect(page.locator('#contact > .scroll')).toHaveCSS('opacity', '1');
+});
+
+test('reduced motion shows everything without scroll effects', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('#awards .ledger li').first()).toHaveCSS('opacity', '1');
+  await expect(page.locator('#contact > .scroll')).toHaveCSS('transform', 'none');
+});

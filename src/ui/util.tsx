@@ -34,28 +34,42 @@ export const Scramble: React.FC<{ text: string; delay?: number }> = ({ text, del
   );
 };
 
-export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; className?: string }> = ({ children, delay = 0, className }) => (
-  <motion.div
-    className={className}
-    initial={{ opacity: 0, y: 28 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-60px' }}
-    transition={{ duration: 0.6, delay, ease: [0.2, 0.7, 0.2, 1] }}
-  >
-    {children}
-  </motion.div>
-);
+interface ScrollProps {
+  children: React.ReactNode;
+  /** Where the block starts from before it settles into place. */
+  from?: { x?: number; y?: number; scale?: number; rotate?: number };
+  as?: 'div' | 'li';
+  className?: string;
+  /** Scroll position at which the block has fully arrived, as "<element edge> <viewport edge>". */
+  end?: `${'start' | 'end'} ${number}%` | 'end end';
+}
+
+/** Moves a block into place in step with the scroll position, and back out on the way up. */
+export const Scroll: React.FC<ScrollProps> = ({ children, from = { y: 60 }, as = 'div', className = '', end = 'start 72%' }) => {
+  const ref = useRef<any>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', end] });
+  const x = useTransform(scrollYProgress, [0, 1], [from.x ?? 0, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [from.y ?? 0, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [from.scale ?? 1, 1]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [from.rotate ?? 0, 0]);
+  const Tag = as === 'li' ? motion.li : motion.div;
+
+  return (
+    <Tag ref={ref} className={`scroll ${className}`} style={{ x, y, scale, rotate, opacity: scrollYProgress }}>
+      {children}
+    </Tag>
+  );
+};
 
 export const Head: React.FC<{ path: string; title: string }> = ({ path, title }) => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 35%'] });
   const x = useTransform(scrollYProgress, [0, 1], [-90, 0]);
-  const still = useReducedMotion();
 
   return (
     <header className="head" ref={ref}>
       <p className="path">{path}</p>
-      <motion.h2 style={still ? undefined : { x }}><Scramble text={title} /></motion.h2>
+      <motion.h2 className="scroll" style={{ x }}><Scramble text={title} /></motion.h2>
       <motion.i style={{ scaleX: scrollYProgress }} />
     </header>
   );

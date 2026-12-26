@@ -4,7 +4,7 @@ import { ArrowUpRight, Lock } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 import { Project } from '../types';
 import { visuals } from './Visuals';
-import { Head, Reveal } from './util';
+import { Head, Scroll } from './util';
 
 const flagshipIds = ['niriksha', 'semantic-intel', 'weedsight', 'nivora'];
 const facts: Record<string, { what: string; result: string; stack: string[] }> = {
@@ -28,11 +28,15 @@ const Panel: React.FC<{ project: Project; index: number }> = ({ project, index }
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 90px', 'end 90px'] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, index === flagshipIds.length - 1 ? 1 : 0.93]);
   const Visual = visuals[project.id];
+  // Text and visual close in from opposite sides as the panel arrives.
+  const { scrollYProgress: arrive } = useScroll({ target: ref, offset: ['start end', 'start 45%'] });
+  const textX = useTransform(arrive, [0, 1], [-120, 0]);
+  const visualX = useTransform(arrive, [0, 1], [120, 0]);
 
   return (
     <div ref={ref} className="slot">
       <motion.article className="panel" style={{ scale, top: `${90 + index * 14}px` }}>
-        <div className="panel-text">
+        <motion.div className="panel-text scroll" style={{ x: textX, opacity: arrive }}>
           <p className="path">~/work/{project.id}</p>
           <h3>{project.title.split(' - ')[0]}</h3>
           <dl className="facts">
@@ -41,8 +45,8 @@ const Panel: React.FC<{ project: Project; index: number }> = ({ project, index }
             <dt>Stack</dt><dd><ul className="chips">{facts[project.id].stack.map((t) => <li key={t}>{t}</li>)}</ul></dd>
           </dl>
           <Source project={project} />
-        </div>
-        <div className="panel-visual"><Visual /></div>
+        </motion.div>
+        <motion.div className="panel-visual scroll" style={{ x: visualX, opacity: arrive }}><Visual /></motion.div>
       </motion.article>
     </div>
   );
@@ -68,7 +72,7 @@ export const Work: React.FC = () => {
       <Head path="01 / work" title="Things I have built" />
       {flagships.map((p, i) => <Panel key={p.id} project={p} index={i} />)}
 
-      <Reveal>
+      <Scroll>
         <div className="row-head">
           <h3>All projects</h3>
           <div className="pills" role="group" aria-label="Filter projects">
@@ -77,10 +81,12 @@ export const Work: React.FC = () => {
             ))}
           </div>
         </div>
+      </Scroll>
         <ul className="index">
           <AnimatePresence initial={false} mode="popLayout">
             {(all ? listed : listed.slice(0, 5)).map((p) => (
               <motion.li key={p.id} layout initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
+                <Scroll from={{ x: -80 }} end="end 92%">
                 <button type="button" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? null : p.id)}>
                   <strong>{p.title}</strong>
                   <span>{p.tags.slice(0, 3).join(' · ')}</span>
@@ -98,6 +104,7 @@ export const Work: React.FC = () => {
                     </motion.div>
                   )}
                 </AnimatePresence>
+                </Scroll>
               </motion.li>
             ))}
           </AnimatePresence>
@@ -107,7 +114,6 @@ export const Work: React.FC = () => {
             {all ? 'Show fewer' : `Show all ${listed.length} projects`}
           </button>
         )}
-      </Reveal>
     </section>
   );
 };

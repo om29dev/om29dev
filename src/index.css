@@ -230,9 +230,8 @@ dialog[open] { animation: pop 0.2s ease-out; } @keyframes pop { from { opacity: 
 .gallery strong, .gallery span { overflow-wrap: anywhere; }
 .gallery li > button { height: 100%; }
 .more-btn { margin-top: 20px; }
-.band { overflow: clip; padding: 30px 0; border-block: 1px solid var(--line); }
-.band p { display: flex; gap: 38px; width: max-content; font: 700 clamp(30px, 5.5vw, 68px)/1.25 var(--display); white-space: nowrap; }
-.band p:nth-child(2) { color: transparent; -webkit-text-stroke: 1px var(--mut); }
-.band span::after { content: '/'; margin-left: 38px; color: var(--acc); -webkit-text-stroke: 0; }
 .timeline { position: relative; padding-left: 20px; }
 .timeline > i { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--acc); transform-origin: top; }
+main, .contact { overflow-x: clip; }
+.gallery li > .scroll, .gallery li > button { height: 100%; }
+@media (prefers-reduced-motion: reduce) { .scroll { opacity: 1 !important; transform: none !important; } }

@@ -4,7 +4,6 @@ import { MotionConfig } from 'motion/react';
 import Lenis from 'lenis';
 import { Chrome } from './ui/Chrome';
 import { Hero } from './ui/Hero';
-import { Band } from './ui/Band';
 import { Work } from './ui/Work';
 import { About, Awards, Certificates, Contact, OpenSource, Skills } from './ui/Sections';
 
@@ -38,7 +37,6 @@ export const App: React.FC = () => {
       <Chrome dark={dark} toggle={toggle} />
       <main>
         <Hero />
-        <Band />
         <Work />
         <OpenSource />
         <Skills />
