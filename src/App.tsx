@@ -5,10 +5,11 @@ import Lenis from 'lenis';
 import { Chrome } from './ui/Chrome';
 import { Hero } from './ui/Hero';
 import { Work } from './ui/Work';
-import { About, Awards, Contact, OpenSource, Skills } from './ui/Sections';
+import { About, Awards, Certificates, Contact, OpenSource, Skills } from './ui/Sections';
 
 export const App: React.FC = () => {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [dark, setDark] = useState(true);
+  useEffect(() => setDark(document.documentElement.classList.contains('dark')), []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -40,6 +41,7 @@ export const App: React.FC = () => {
         <OpenSource />
         <Skills />
         <Awards />
+        <Certificates />
         <About />
       </main>
       <Contact />

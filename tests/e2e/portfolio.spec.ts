@@ -52,3 +52,19 @@ test('mobile menu works and nothing overflows sideways', async ({ page }) => {
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test('serves the page content before any script runs', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  expect(html).toContain('NIRIKSHA');
+  expect(html).toContain('Certificates and courses');
+});
+
+test('lists every certificate and opens one', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto('/');
+  await expect(page.locator('.gallery li')).toHaveCount(16);
+  await page.getByRole('button', { name: /Java Masterclass/ }).click();
+  await expect(page.getByRole('link', { name: /Verify/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});

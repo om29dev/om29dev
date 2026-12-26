@@ -5,7 +5,7 @@ import { personalInfo, projects } from '../data/portfolioData';
 
 export const links = [
   ['work', 'Work'], ['open-source', 'Open source'], ['skills', 'Skills'],
-  ['awards', 'Awards'], ['resume', 'Résumé'], ['contact', 'Contact'],
+  ['awards', 'Awards'], ['certificates', 'Certificates'], ['resume', 'Résumé'], ['contact', 'Contact'],
 ];
 
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });

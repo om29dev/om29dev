@@ -4,6 +4,7 @@ import { ArrowUpRight, Download, Github, Linkedin, Mail, Send, X } from './icons
 import generated from '../data/generatedContributions.json';
 import { certifications, educationList, personalInfo, skillGroups } from '../data/portfolioData';
 import { Head, Reveal, Scramble } from './util';
+import { Certification } from '../types';
 
 const Count: React.FC<{ to: number }> = ({ to }) => {
   const ref = useRef<HTMLSpanElement>(null);
@@ -97,6 +98,8 @@ export const Skills: React.FC = () => {
   );
 };
 
+const thumb = (url: string) => url.replace('/certificates/', '/certificates/thumbs/');
+
 const awards = [
   ['2026', '1st place', 'Alphabyte 3.0 national hackathon', 'gdgc-alphabyte-winner'],
   ['2026', 'National finalist', 'Smart India Hackathon, with NIRIKSHA', ''],
@@ -114,11 +117,10 @@ export const Awards: React.FC = () => {
     setShown({ title: c.title, url: c.previewUrl });
     dialog.current!.showModal();
   };
-  const listed = new Set(awards.map((a) => a[3]));
 
   return (
     <section id="awards" className="wrap">
-      <Head path="04 / awards" title="Recognition" />
+      <Head path="04 / awards" title="Achievements" />
       <ul className="ledger">
         {awards.map(([year, rank, name, cert], i) => (
           <motion.li key={name} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}>
@@ -129,14 +131,6 @@ export const Awards: React.FC = () => {
           </motion.li>
         ))}
       </ul>
-      <details className="certs">
-        <summary>Courses, workshops and other certificates</summary>
-        <ul>
-          {certifications.filter((c) => !listed.has(c.id)).map((c) => (
-            <li key={c.id}><button type="button" onClick={() => show(c.id)}>{c.title}</button></li>
-          ))}
-        </ul>
-      </details>
       <dialog ref={dialog} data-lenis-prevent className="lightbox" onClick={(e) => e.target === dialog.current && dialog.current!.close()} onClose={() => setShown(null)}>
         <div>
           <p>{shown?.title}</p>
@@ -148,9 +142,57 @@ export const Awards: React.FC = () => {
   );
 };
 
+export const Certificates: React.FC = () => {
+  const [filter, setFilter] = useState('all');
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [shown, setShown] = useState<Certification | null>(null);
+  const list = certifications.filter((c) => filter === 'all' || c.category === filter);
+  const filters = [['all', 'All'], ['competitions', 'Competitions'], ['courses', 'Courses & internship'], ['workshops', 'Workshops & volunteering']];
+
+  return (
+    <section id="certificates" className="wrap">
+      <Head path="05 / certificates" title="Certificates and courses" />
+      <div className="pills" role="group" aria-label="Filter certificates">
+        {filters.map(([value, label]) => (
+          <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>
+            {label} ({certifications.filter((c) => value === 'all' || c.category === value).length})
+          </button>
+        ))}
+      </div>
+      <ul className="gallery">
+        {list.map((c) => (
+          <li key={c.id}>
+            <button type="button" onClick={() => { setShown(c); dialog.current!.showModal(); }}>
+              <img src={thumb(c.previewUrl)} alt="" width={520} height={368} loading="lazy" decoding="async" />
+              <strong>{c.title}</strong>
+              <span>{c.issuer}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <dialog ref={dialog} data-lenis-prevent className="lightbox" aria-label={shown?.title} onClick={(e) => e.target === dialog.current && dialog.current!.close()} onClose={() => setShown(null)}>
+        <div>
+          <p>{shown?.title}</p>
+          <button type="button" aria-label="Close certificate" onClick={() => dialog.current!.close()}><X size={18} /></button>
+        </div>
+        {shown && (
+          <>
+            <img src={shown.previewUrl} alt={shown.title} />
+            <p className="muted detail">{shown.details}</p>
+            <div>
+              <a className="link" href={shown.previewUrl} download><Download size={15} /> Download</a>
+              {shown.verificationUrl && <a className="link" href={shown.verificationUrl} target="_blank" rel="noreferrer">Verify <ArrowUpRight size={15} /></a>}
+            </div>
+          </>
+        )}
+      </dialog>
+    </section>
+  );
+};
+
 export const About: React.FC = () => (
   <section id="resume" className="wrap">
-    <Head path="05 / resume" title="Background" />
+    <Head path="06 / resume" title="Background" />
     <div className="split">
       <Reveal>
         <ul className="edu">
@@ -181,7 +223,7 @@ export const About: React.FC = () => (
 export const Contact: React.FC = () => (
   <footer id="contact" className="wrap contact">
     <Reveal>
-      <p className="path">06 / contact</p>
+      <p className="path">07 / contact</p>
       <h2><Scramble text="Let's build something." /></h2>
       <p className="lead">Open to software engineering internships and open-source collaboration. Based in Pune, IST.</p>
       <a className="mail" href={`mailto:${personalInfo.contacts.email}`}>{personalInfo.contacts.email} <ArrowUpRight size={24} /></a>

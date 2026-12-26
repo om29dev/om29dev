@@ -156,7 +156,8 @@ const Terminal: React.FC = () => {
   const [n, setN] = useState(0);
 
   useEffect(() => {
-    if (!seen || still) return;
+    if (still) { setN(full.length); return; }
+    if (!seen) return;
     const id = window.setInterval(() => setN((v) => (v > full.length + 60 ? 0 : v + 1)), 35);
     return () => window.clearInterval(id);
   }, [seen, still, full.length]);
@@ -164,7 +165,7 @@ const Terminal: React.FC = () => {
   return (
     <>
       <pre ref={ref} className="term" role="img" aria-label="Terminal illustration of repository scanning and AI help">
-        {still ? full : full.slice(0, n)}<span className="cursor">▍</span>
+        {full.slice(0, n)}<span className="cursor">▍</span>
       </pre>
       <p className="caption">A coding workstation that fits in your hand.</p>
     </>

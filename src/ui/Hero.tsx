@@ -6,11 +6,6 @@ import { Scramble } from './util';
 import { Typewriter } from '../components/Typewriter';
 import { personalInfo } from '../data/portfolioData';
 
-const rise = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.2, 0.7, 0.2, 1] as const } },
-};
-
 export const Hero: React.FC = () => {
   const { scrollY } = useScroll();
   const drop = useTransform(scrollY, [0, 700], [0, 90]);
@@ -26,28 +21,28 @@ export const Hero: React.FC = () => {
   return (
     <section id="top" className="hero" onPointerMove={tilt}>
       <Network />
-      <motion.div className="hero-text" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.11 } } }}>
-        <motion.p variants={rise} className="status"><i /> Open to software engineering internships</motion.p>
-        <motion.h1 variants={rise}>
-          <Scramble text="Om Rajendra" delay={200} /> <Scramble text="Bharambe" delay={500} />
-        </motion.h1>
-        <motion.p variants={rise} className="typed">
+      <div className="hero-text">
+        <p className="status rise"><i /> Open to software engineering internships</p>
+        <h1 className="rise">
+          <Scramble text="Om Rajendra"  /> <Scramble text="Bharambe" />
+        </h1>
+        <p className="typed rise">
           <span aria-hidden="true">om@dev:~$</span>
           <Typewriter words={['building backends', 'wiring sensor meshes', 'training vision models', 'shipping mobile apps', 'contributing upstream']} />
-        </motion.p>
-        <motion.p variants={rise} className="lead">B.Tech IT student at PCCOE Pune. I build from the sensor to the screen.</motion.p>
-        <motion.div variants={rise} className="actions">
+        </p>
+        <p className="lead rise">B.Tech IT student at PCCOE Pune. I build from the sensor to the screen.</p>
+        <div className="actions rise">
           <a className="btn solid" href="#work">See my work <ArrowDown size={16} /></a>
           <a className="btn" href="./Om-Bharambe-Resume.pdf" target="_blank" rel="noreferrer"><FileText size={16} /> Résumé</a>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
-      <motion.div className="figure" style={{ y: drop }} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }}>
+      <motion.div className="figure" style={{ y: drop }}>
         <motion.div className="frame" style={{ rotateX: rx, rotateY: ry }}>
           <div className="orbit"><i /></div>
           <div className="orbit inner"><i /></div>
           <b /><b /><b /><b />
-          <img src="./om-portrait.webp" alt={personalInfo.name} width={800} height={800} />
+          <img src="./om-portrait.webp" alt={personalInfo.name} width={800} height={800} fetchPriority="high" />
           <span className="tag t1">1st · Alphabyte 3.0</span>
           <span className="tag t2">11 PRs · OpenTelemetry</span>
         </motion.div>
