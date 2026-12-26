@@ -1,0 +1,104 @@
+import React, { useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
+import { ArrowUpRight, Lock } from 'lucide-react';
+import { projects } from '../data/portfolioData';
+import { Project } from '../types';
+import { visuals } from './Visuals';
+import { Head, Reveal } from './util';
+
+const flagshipIds = ['niriksha', 'semantic-intel', 'weedsight', 'nivora'];
+const facts: Record<string, { what: string; result: string; stack: string[] }> = {
+  niriksha: { what: 'Sensor mesh that warns of floods, leaks, gas, fire and pole tilt.', result: 'SIH 2026 national finalist', stack: ['ESP32', 'FastAPI', 'React', 'PostgreSQL'] },
+  'semantic-intel': { what: '3D map of a codebase, with AI that explains it.', result: '1st place, Alphabyte 3.0 (team)', stack: ['Next.js', 'Tree-sitter', 'Three.js', 'Ollama'] },
+  weedsight: { what: 'Detects 15 kinds of weed in field images, on edge devices.', result: '7 model variants benchmarked', stack: ['PyTorch', 'YOLO26', 'OpenCV', 'ONNX'] },
+  nivora: { what: 'Code, run, debug and ask AI, all on an Android phone.', result: '18k+ lines of Flutter and Dart', stack: ['Flutter', 'Riverpod', 'Gemini', 'On-device AI'] },
+};
+
+const Source: React.FC<{ project: Project }> = ({ project }) =>
+  project.githubUrl ? (
+    <a className="link" href={project.githubUrl} target="_blank" rel="noreferrer">
+      Source <span className="sr">for {project.title}</span> <ArrowUpRight size={15} />
+    </a>
+  ) : (
+    <span className="muted small"><Lock size={13} /> Private source</span>
+  );
+
+const Panel: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 90px', 'end 90px'] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, index === flagshipIds.length - 1 ? 1 : 0.93]);
+  const Visual = visuals[project.id];
+
+  return (
+    <div ref={ref} className="slot">
+      <motion.article className="panel" style={{ scale, top: `${90 + index * 14}px` }}>
+        <div className="panel-text">
+          <p className="path">~/work/{project.id}</p>
+          <h3>{project.title.split(' - ')[0]}</h3>
+          <dl className="facts">
+            <dt>What</dt><dd>{facts[project.id].what}</dd>
+            <dt>Result</dt><dd className="good">{facts[project.id].result}</dd>
+            <dt>Stack</dt><dd><ul className="chips">{facts[project.id].stack.map((t) => <li key={t}>{t}</li>)}</ul></dd>
+          </dl>
+          <Source project={project} />
+        </div>
+        <div className="panel-visual"><Visual /></div>
+      </motion.article>
+    </div>
+  );
+};
+
+const filters = [['all', 'All'], ['backend', 'Backend'], ['systems', 'Systems'], ['ai', 'AI'], ['mobile', 'Mobile']] as const;
+
+export const Work: React.FC = () => {
+  const [filter, setFilter] = useState<string>('all');
+  const [open, setOpen] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
+  const flagships = flagshipIds.map((id) => projects.find((p) => p.id === id)!);
+  const rest = projects.filter((p) => !flagshipIds.includes(p.id) && (filter === 'all' || p.category === filter));
+
+  return (
+    <section id="work" className="wrap">
+      <Head path="01 / work" title="Things I have built" />
+      {flagships.map((p, i) => <Panel key={p.id} project={p} index={i} />)}
+
+      <Reveal>
+        <div className="row-head">
+          <h3>More projects</h3>
+          <div className="pills" role="group" aria-label="Filter projects">
+            {filters.map(([value, label]) => (
+              <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <ul className="index">
+          <AnimatePresence initial={false} mode="popLayout">
+            {(all ? rest : rest.slice(0, 5)).map((p) => (
+              <motion.li key={p.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <button type="button" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? null : p.id)}>
+                  <strong>{p.title}</strong>
+                  <span>{p.tags.slice(0, 3).join(' · ')}</span>
+                  <i aria-hidden="true">{open === p.id ? '−' : '+'}</i>
+                </button>
+                <AnimatePresence initial={false}>
+                  {open === p.id && (
+                    <motion.div className="more" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }}>
+                      <p className="muted small">{p.subtitle}</p>
+                      <p>{p.description.split(/(?<=\.)\s/).slice(0, 2).join(' ')}</p>
+                      <Source project={p} />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ul>
+        {rest.length > 5 && (
+          <button type="button" className="link show-all" aria-expanded={all} onClick={() => setAll(!all)}>
+            {all ? 'Show fewer' : `Show all ${rest.length}`}
+          </button>
+        )}
+      </Reveal>
+    </section>
+  );
+};

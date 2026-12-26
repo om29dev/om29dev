@@ -1,57 +1,50 @@
-import React, { useState, useEffect } from 'react';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { Milestones } from './components/Milestones';
-import { Projects } from './components/Projects';
-import { Contributions } from './components/Contributions';
-import { Skills } from './components/Skills';
-import { Education } from './components/Education';
-import { Certifications } from './components/Certifications';
-import { Resume } from './components/Resume';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
-import { ScrollToTop } from './components/ScrollToTop';
+import React, { useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { MotionConfig } from 'motion/react';
+import Lenis from 'lenis';
+import { Chrome } from './ui/Chrome';
+import { Hero } from './ui/Hero';
+import { Work } from './ui/Work';
+import { About, Awards, Contact, OpenSource, Skills } from './ui/Sections';
 
 export const App: React.FC = () => {
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const saved = localStorage.getItem('portfolio_theme');
-    if (saved) {
-      return saved === 'dark';
-    }
-    return true; // Default to dark theme
-  });
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('portfolio_theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('portfolio_theme', 'light');
-    }
-  }, [darkMode]);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({ autoRaf: true, anchors: { offset: -60 } });
+    return () => lenis.destroy();
+  }, []);
+
+  // New theme wipes out from the button that was pressed, where the browser supports it.
+  const toggle = useCallback((x = window.innerWidth - 80, y = 40) => {
+    const next = !document.documentElement.classList.contains('dark');
+    const apply = () => {
+      document.documentElement.classList.toggle('dark', next);
+      localStorage.setItem('portfolio_theme', next ? 'dark' : 'light');
+      flushSync(() => setDark(next));
+    };
+    document.documentElement.style.setProperty('--x', `${x}px`);
+    document.documentElement.style.setProperty('--y', `${y}px`);
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) apply();
+    else document.startViewTransition(apply);
+  }, []);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 bg-grid-pattern selection:bg-blue-600 selection:text-white transition-colors duration-200 relative">
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-      
-      <main className="pt-24">
+    <MotionConfig reducedMotion="user">
+      <a className="skip" href="#work">Skip to content</a>
+      <Chrome dark={dark} toggle={toggle} />
+      <main>
         <Hero />
-        <Projects />
-        <Contributions />
+        <Work />
+        <OpenSource />
         <Skills />
-        <Milestones />
-        <Certifications />
-        <Education />
-        <Resume />
-        <Contact />
+        <Awards />
+        <About />
       </main>
-
-      <Footer />
-      <ScrollToTop />
-    </div>
+      <Contact />
+    </MotionConfig>
   );
 };
 
 export default App;
-

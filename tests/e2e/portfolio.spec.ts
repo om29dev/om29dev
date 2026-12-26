@@ -1,79 +1,54 @@
 import { expect, test } from '@playwright/test';
 
-test('presents the updated positioning and filters projects by category', async ({ page }) => {
+test('leads with the four flagship projects in order', async ({ page }) => {
   await page.goto('/');
-
-  await expect(page.getByRole('heading', { name: 'Om Rajendra Bharambe' })).toBeVisible();
-  await expect(page.getByText('Aspiring Software Development Engineer')).toBeVisible();
-  await page.getByRole('button', { name: /AI & Machine Learning/ }).click();
-  await expect(page.getByText('WeedSight AI - MH-Weed16 Weed Detection')).toBeVisible();
-  await expect(page.getByText('NIRIKSHA', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1, name: /Om Rajendra\s*Bharambe/ })).toBeVisible();
+  await expect(page.locator('#work .panel h3')).toHaveText(['NIRIKSHA', 'Semantic Intel', 'WeedSight AI', 'Nivora']);
 });
 
-test('respects a previously saved light theme', async ({ page }) => {
+test('filters and expands the other projects', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Backend', exact: true }).click();
+  const quiz = page.getByRole('button', { name: /Quiz Portal Server/ });
+  await quiz.click();
+  await expect(quiz).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('mesh packets reroute or stop when nodes go down', async ({ page }) => {
+  await page.goto('/');
+  for (const n of [1, 2]) await page.getByRole('button', { name: `Sensor node ${n}` }).press('Enter');
+  await expect(page.getByText('No route left. Bring a node back.')).toBeVisible();
+});
+
+test('command menu opens with the keyboard and jumps to a section', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Control+k');
+  await page.getByRole('textbox', { name: 'Search commands' }).fill('awards');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#awards h2')).toBeInViewport();
+});
+
+test('remembers the chosen theme', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('portfolio_theme', 'light'));
   await page.goto('/');
-
   await expect(page.locator('html')).not.toHaveClass(/dark/);
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
 });
 
-test('shows Telegram as the messaging contact', async ({ page }) => {
+test('shows contacts without a phone number and serves the résumé', async ({ page, request }) => {
   await page.goto('/');
-
-  const telegramLink = page.locator('#contact').getByRole('link', { name: 'Telegram' });
-  await expect(telegramLink).toHaveAttribute('href', 'https://t.me/om29dev');
-  await expect(page.locator('#contact a[href^="tel:"]')).toHaveCount(0);
-  await expect(page.locator('#contact')).not.toContainText(/\+\d{7,}/);
+  await expect(page.locator('#contact').getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', 'https://t.me/om29dev');
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  expect((await request.get('/Om-Bharambe-Resume.pdf')).headers()['content-type']).toContain('pdf');
 });
 
-test('mobile navigation opens and closes after choosing a section', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('mobile menu works and nothing overflows sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/');
-
-  const menuButton = page.getByRole('button', { name: 'Open navigation menu' });
-  await menuButton.click();
-  await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
-  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Projects' }).click();
-  await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Open navigation menu' })).toHaveAttribute('aria-expanded', 'false');
-});
-
-test('keeps contributions accessible in the floating navbar and shows featured organizations', async ({ page }) => {
-  await page.goto('/');
-
-  await expect(page.locator('header')).toHaveCSS('position', 'fixed');
-  const contributionsLink = page.getByRole('navigation').getByRole('link', { name: 'Contributions' });
-  await expect(contributionsLink).toBeVisible();
-  await contributionsLink.click();
-  await expect(page.locator('#contributions')).toBeInViewport();
-  await expect(page.getByRole('button', { name: /open-telemetry/ })).toBeVisible();
-  await expect(page.getByRole('button', { name: /OWASP/ })).toBeVisible();
-  await expect(page.getByRole('button', { name: /microsoft/ })).toBeVisible();
-  await expect(page.locator('#contributions a[href*="/pull/"]').first()).toBeVisible();
-  await expect(page.getByText('Merged', { exact: true }).first()).toBeVisible();
-
-  const moreOrganizations = page.locator('#contributions button[aria-expanded]');
-  if (await moreOrganizations.isVisible()) {
-    await moreOrganizations.click();
-    await expect(moreOrganizations).toHaveAttribute('aria-expanded', 'true');
-  }
-
-  const openTelemetry = page.getByRole('button', { name: /open-telemetry/ });
-  await openTelemetry.click();
-  await expect(openTelemetry).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#contributions a[href*="/pull/"]').first()).toBeVisible();
-  await openTelemetry.click();
-  await expect(openTelemetry).toHaveAttribute('aria-pressed', 'false');
-});
-
-test('shows all navigation links in the desktop navbar', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
-
-  const desktopNavigation = page.locator('header nav').first();
-  await expect(desktopNavigation).toBeVisible();
-  for (const label of ['Projects', 'Contributions', 'Skills', 'Milestones', 'Certifications', 'Education']) {
-    await expect(desktopNavigation.getByRole('link', { name: label })).toBeVisible();
-  }
-  await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeHidden();
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  await menu.click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Skills' }).click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });

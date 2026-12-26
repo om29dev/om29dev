@@ -1,13 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Om Rajendra Bharambe, aspiring Software Development Engineer focused on backend and full-stack development, cloud systems, and AI/ML." />
+    <title>Om Rajendra Bharambe | Software Engineer: backend, IoT, AI</title>
+    <meta name="description" content="Om Rajendra Bharambe builds backends, IoT networks, applied AI and mobile apps, and contributes to OpenTelemetry Kotlin." />
     <meta name="author" content="Om Rajendra Bharambe" />
-    <meta name="theme-color" content="#2563eb" />
-    <title>Om Rajendra Bharambe | Aspiring Software Development Engineer</title>
+    <link rel="canonical" href="https://om29dev.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://om29dev.vercel.app/" />
+    <meta property="og:title" content="Om Rajendra Bharambe | Software Engineer" />
+    <meta property="og:description" content="Backend, IoT, applied AI and open source." />
+    <meta property="og:image" content="https://om29dev.vercel.app/om-portrait.webp" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('portfolio_theme'); } catch (e) {}
+        if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.classList.remove('dark');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
