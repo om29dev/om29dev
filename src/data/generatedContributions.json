@@ -1,6 +1,34 @@
 {
   "pullRequests": [
     {
+      "organization": "kubestellar",
+      "repository": "console",
+      "title": "fix(a11y): give 30 icon-only card controls a 44px touch target",
+      "number": 26339,
+      "url": "https://github.com/kubestellar/console/pull/26339"
+    },
+    {
+      "organization": "privateerproj",
+      "repository": "pvtr",
+      "title": "feat(install): verify release build provenance attestations with -a",
+      "number": 406,
+      "url": "https://github.com/privateerproj/pvtr/pull/406"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "Collect async counters and up-down-counters",
+      "number": 1887,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1887"
+    },
+    {
+      "organization": "open-telemetry",
+      "repository": "opentelemetry-kotlin",
+      "title": "feat(metrics): expose public otlpHttpMetricExporter API",
+      "number": 1871,
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/pull/1871"
+    },
+    {
       "organization": "open-telemetry",
       "repository": "opentelemetry-kotlin",
       "title": "fix(metrics): validate selector agreement in CompositeMetricExporter",
