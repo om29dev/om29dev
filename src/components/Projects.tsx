@@ -46,7 +46,7 @@ export const Projects: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-3 sm:gap-4">
           <div>
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 font-mono">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 font-mono eyebrow">
               {siteContent.sections.projects.eyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
@@ -91,6 +91,11 @@ export const Projects: React.FC = () => {
               className="rounded-2xl p-5 sm:p-7 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between group"
             >
               <div>
+                <div className="win-bar" aria-hidden="true">
+                  <i /><i /><i />
+                  <span>~/projects/{project.id}</span>
+                </div>
+
                 {/* Header with Category & Highlight Badge */}
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">

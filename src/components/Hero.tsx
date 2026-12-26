@@ -76,7 +76,8 @@ export const Hero: React.FC = () => {
                 {personalInfo.tagline}
               </p>
               <div className="mt-1.5 min-h-[1.75rem] sm:min-h-[2rem] flex items-center">
-                <p className="text-sm sm:text-lg lg:text-xl font-semibold text-slate-800 dark:text-slate-200">
+                <p className="text-sm sm:text-base lg:text-lg font-mono font-medium text-slate-800 dark:text-slate-200">
+                  <span aria-hidden="true" className="mr-2 text-blue-600 dark:text-blue-400">om@dev:~$</span>
                   <Typewriter
                     words={personalInfo.roles}
                     typingSpeed={75}
@@ -118,10 +119,12 @@ export const Hero: React.FC = () => {
                 <ArrowUpRight size={16} />
               </a>
               <a
-                href="#milestones"
+                href="./Om-Bharambe-Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 shadow-sm transition-all min-h-[44px]"
               >
-                <span>{siteContent.hero.actions.milestones}</span>
+                <span>{siteContent.hero.actions.resume}</span>
               </a>
               <a
                 href="#contact"
@@ -157,6 +160,11 @@ export const Hero: React.FC = () => {
                   }`,
                 }}
               >
+                <div className="blueprint" aria-hidden="true">
+                  <b /><b /><b /><b />
+                  <span>om.profile</span>
+                </div>
+
                 {/* Authentic 3D Cutout Image */}
                 <img
                   src="./om-portrait.webp"
@@ -218,7 +226,7 @@ export const Hero: React.FC = () => {
                   style={{ transform: 'translateZ(60px)' }}
                 >
                   <Sparkles size={13} className="text-emerald-500 shrink-0" />
-                  <span className="truncate">{milestones[2].grant} Grant - La Trobe TIGC</span>
+                  <span className="truncate">{milestones.find((item) => item.grant)?.grant} Grant - La Trobe TIGC</span>
                 </div>
 
               </div>

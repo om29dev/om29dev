@@ -6,7 +6,7 @@ test('presents the updated positioning and filters projects by category', async 
   await expect(page.getByRole('heading', { name: 'Om Rajendra Bharambe' })).toBeVisible();
   await expect(page.getByText('Aspiring Software Development Engineer')).toBeVisible();
   await page.getByRole('button', { name: /AI & Machine Learning/ }).click();
-  await expect(page.getByText('MH-Weed16 - YOLO26 Weed Detection Pipeline')).toBeVisible();
+  await expect(page.getByText('WeedSight AI - MH-Weed16 Weed Detection')).toBeVisible();
   await expect(page.getByText('NIRIKSHA', { exact: true })).toHaveCount(0);
 });
 

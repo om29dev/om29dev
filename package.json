@@ -20,6 +20,8 @@
   },
   "homepage": "https://om29dev.vercel.app",
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.59.0",
     "react": "^19.3.1",

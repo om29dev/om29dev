@@ -7,6 +7,7 @@ import { Contributions } from './components/Contributions';
 import { Skills } from './components/Skills';
 import { Education } from './components/Education';
 import { Certifications } from './components/Certifications';
+import { Resume } from './components/Resume';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -42,6 +43,7 @@ export const App: React.FC = () => {
         <Milestones />
         <Certifications />
         <Education />
+        <Resume />
         <Contact />
       </main>
 

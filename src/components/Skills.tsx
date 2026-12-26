@@ -2,10 +2,12 @@ import React from 'react';
 import { Code2, Monitor, Server, Cpu, Brain, Wrench } from 'lucide-react';
 import { skillGroups, siteContent } from '../data/portfolioData';
 
+const levels = { Learning: 1, Working: 2, Proven: 3 };
+
 export const Skills: React.FC = () => {
   const getIcon = (category: string) => {
     switch (category) {
-      case 'Languages':
+      case 'Open Source':
         return <Code2 size={16} className="text-blue-500" />;
       case 'Frontend & Mobile':
         return <Monitor size={16} className="text-indigo-500" />;
@@ -29,7 +31,7 @@ export const Skills: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
           <div>
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 font-mono">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 font-mono eyebrow">
               {siteContent.sections.skills.eyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
@@ -46,18 +48,33 @@ export const Skills: React.FC = () => {
           {skillGroups.map((group) => (
             <div
               key={group.category}
-              className="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between"
+              className="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col"
             >
-              <div className="flex items-center gap-2.5 mb-4">
+              <div className="win-bar" aria-hidden="true">
+                <i /><i /><i />
+                <span>skills/{group.category.toLowerCase().replace(/[^a-z]+/g, '-')}.yml</span>
+              </div>
+              <div className="flex items-center flex-wrap gap-2.5 mb-4">
                 <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 shrink-0">
                   {getIcon(group.category)}
                 </div>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
                   {group.category}
                 </h3>
+                <span className="ml-auto flex items-center gap-1" title={`Level: ${group.level}`}>
+                  {[1, 2, 3].map((step) => (
+                    <span key={step} aria-hidden="true" className={`h-1.5 w-4 rounded-full ${step <= levels[group.level] ? 'bg-blue-600 dark:bg-blue-400' : 'bg-slate-200 dark:bg-slate-700'}`} />
+                  ))}
+                  <span className="ml-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">{group.level}</span>
+                </span>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <ul className="list-disc pl-4 space-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                {group.abilities.map((ability) => <li key={ability}>{ability}</li>)}
+              </ul>
+              <p className="my-4 border-l-2 border-blue-500 pl-3 text-xs text-slate-500 dark:text-slate-400">{group.proof}</p>
+
+              <div className="flex flex-wrap gap-2 mt-auto">
                 {group.skills.map((skill) => (
                   <span
                     key={skill}

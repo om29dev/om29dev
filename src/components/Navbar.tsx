@@ -18,7 +18,8 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode }) => {
           <a href="#" className="flex items-center gap-2.5 group shrink-0">
             <img src="./favicon.svg" alt="Logo" className="w-8 h-8 rounded-lg" />
             <span className="font-bold text-slate-900 dark:text-white text-base tracking-tight truncate max-w-[200px] sm:max-w-none">
-              om29dev
+              <span aria-hidden="true" className="font-mono text-blue-600 dark:text-blue-400">~/</span>om29dev
+              <span aria-hidden="true" className="font-mono text-blue-600 dark:text-blue-400 animate-cursor">_</span>
             </span>
           </a>
 

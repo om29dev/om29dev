@@ -2,6 +2,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
   :root {
     --bg-main: #f8fafc;
@@ -139,4 +144,39 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Engineering details */
+h1, h2, h3 { font-family: var(--font-display); }
+main { counter-reset: section; }
+main > section[id] { counter-increment: section; }
+.eyebrow::before { content: "// " counter(section, decimal-leading-zero) " "; opacity: 0.6; }
+
+/* Editor-window title bar used on project and skill cards */
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(100, 116, 139, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #64748b;
+}
+.dark .win-bar { color: #94a3b8; }
+.win-bar i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; opacity: 0.6; }
+.win-bar span { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Blueprint frame around the portrait */
+.blueprint { position: absolute; inset: 0; pointer-events: none; color: #3b82f6; font-family: var(--font-mono); font-size: 10px; }
+.blueprint b { position: absolute; width: 26px; height: 26px; border: 0 solid currentColor; opacity: 0.75; }
+.blueprint b:nth-of-type(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.blueprint b:nth-of-type(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.blueprint b:nth-of-type(3) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.blueprint b:nth-of-type(4) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.blueprint span { position: absolute; top: 6px; left: 34px; opacity: 0.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-1, .animate-float-2, .animate-aura, .animate-cursor { animation: none; }
 }

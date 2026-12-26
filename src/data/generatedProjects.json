@@ -7,8 +7,52 @@
     "url": "https://github.com/om29dev/astrolog",
     "topics": [],
     "language": "JavaScript",
-    "stars": 3,
-    "updatedAt": "2026-10-14T16:18:54Z",
+    "stars": 2,
+    "updatedAt": "2026-12-13T13:39:31Z",
+    "latestRelease": null
+  },
+  {
+    "id": 1142637495,
+    "name": "civic_voice",
+    "fullName": "om29dev/civic_voice",
+    "description": "Civic Voice (CVI) - An AI-powered, voice-first civic services platform built with Flutter and AWS, helping Indian citizens access government services, discover welfare schemes, check eligibility, and get multilingual AI assistance.",
+    "url": "https://github.com/om29dev/civic_voice",
+    "topics": [
+      "amazon-bedrock",
+      "artificial-intelligence",
+      "aws",
+      "aws-amplify",
+      "dart",
+      "flutter",
+      "generative-ai",
+      "government-services",
+      "govtech",
+      "india",
+      "mobile-app",
+      "multilingual",
+      "social-impact",
+      "voice-assistant"
+    ],
+    "language": "Dart",
+    "stars": 1,
+    "updatedAt": "2026-12-21T15:13:52Z",
+    "latestRelease": {
+      "name": "v1.0.1",
+      "tagName": "v1.0.1",
+      "url": "https://github.com/om29dev/civic_voice/releases/tag/v1.0.1",
+      "publishedAt": "2026-11-04T02:29:08Z"
+    }
+  },
+  {
+    "id": 1151902567,
+    "name": "hustlers_alphabyte26",
+    "fullName": "om29dev/hustlers_alphabyte26",
+    "description": "Semantic Intel is a cutting-edge code analysis platform that transforms complex codebases into navigable, multi-dimensional maps. By combining high-performance AST parsing with Google Gemini's visual intelligence, it provides developers with an unprecedented \"god-eye view\" of their architecture, health metrics, and design evolution.",
+    "url": "https://github.com/om29dev/hustlers_alphabyte26",
+    "topics": [],
+    "language": "TypeScript",
+    "stars": 2,
+    "updatedAt": "2026-12-23T13:03:07Z",
     "latestRelease": null
   },
   {
@@ -61,6 +105,37 @@
     "latestRelease": null
   },
   {
+    "id": 1478196728,
+    "name": "project-krishimitra",
+    "fullName": "om29dev/project-krishimitra",
+    "description": "Sustainable fertilizer usage optimizer for Indian farmers with Flutter, FastAPI ML backend, and IoT soil telemetry.",
+    "url": "https://github.com/om29dev/project-krishimitra",
+    "topics": [
+      "agriculture",
+      "agritech",
+      "artificial-intelligence",
+      "crop-monitoring",
+      "dart",
+      "esp32",
+      "farmers",
+      "fastapi",
+      "flutter",
+      "iot",
+      "krishimitra",
+      "machine-learning",
+      "mqtt",
+      "plant-disease-detection",
+      "precision-agriculture",
+      "python",
+      "smart-agriculture",
+      "soil-monitoring"
+    ],
+    "language": "Dart",
+    "stars": 0,
+    "updatedAt": "2026-12-22T03:19:01Z",
+    "latestRelease": null
+  },
+  {
     "id": 1084418119,
     "name": "server",
     "fullName": "om29dev/server",
@@ -81,8 +156,8 @@
       "spring-security"
     ],
     "language": "Java",
-    "stars": 3,
-    "updatedAt": "2026-10-14T16:18:33Z",
+    "stars": 2,
+    "updatedAt": "2026-12-13T13:39:29Z",
     "latestRelease": null
   },
   {
