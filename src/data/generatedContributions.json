@@ -3,6 +3,13 @@
     {
       "organization": "kubestellar",
       "repository": "console",
+      "title": "fix(ci): retry transient 5xx responses on cancel call",
+      "number": 26852,
+      "url": "https://github.com/kubestellar/console/pull/26852"
+    },
+    {
+      "organization": "kubestellar",
+      "repository": "console",
       "title": "fix(a11y): give 30 icon-only card controls a 44px touch target",
       "number": 26339,
       "url": "https://github.com/kubestellar/console/pull/26339"
